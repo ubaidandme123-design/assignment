@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/shipments/track/{{trackingId}}"
+method: GET
+order: 1000

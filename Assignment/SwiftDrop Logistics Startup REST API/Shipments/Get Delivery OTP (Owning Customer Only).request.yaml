@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/shipments/{{shipmentId}}/otp"
+method: GET
+headers:
+  Authorization: Bearer {{customerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      const data = pm.response.json();
+      if (data.otp) pm.collectionVariables.set('deliveryOtp', data.otp);
+    language: text/javascript
+order: 4000

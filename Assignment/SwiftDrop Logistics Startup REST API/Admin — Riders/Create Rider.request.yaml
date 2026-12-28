@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/admin/riders"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "Kamran Malik",
+      "phone": "+923005556677",
+      "vehicleType": "Bike",
+      "vehicleNumber": "KHI-9012",
+      "city": "Karachi"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const data = pm.response.json();
+      if (data.rider) pm.collectionVariables.set('riderId', data.rider._id);
+    language: text/javascript
+order: 2000

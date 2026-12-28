@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/admin/shipments/{{shipmentId}}/verify-delivery-otp"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+body:
+  type: text
+  content: |-
+    {
+      "otp": "{{deliveryOtp}}",
+      "note": "Handed over to recipient"
+    }
+order: 5000

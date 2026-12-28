@@ -1,0 +1,7 @@
+$kind: http-request
+name: Resend / Regenerate Delivery OTP
+url: "{{baseUrl}}/api/admin/shipments/{{shipmentId}}/resend-otp"
+method: POST
+headers:
+  Authorization: Bearer {{adminToken}}
+order: 6000

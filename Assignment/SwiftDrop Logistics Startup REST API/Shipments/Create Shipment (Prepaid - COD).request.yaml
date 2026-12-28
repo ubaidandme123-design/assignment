@@ -1,0 +1,41 @@
+$kind: http-request
+name: Create Shipment (Prepaid / COD)
+url: "{{baseUrl}}/api/shipments"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{customerToken}}
+body:
+  type: text
+  content: |-
+    {
+      "sender": {
+        "name": "Ali Raza",
+        "phone": "+923001112233",
+        "city": "Lahore",
+        "address": "12 Mall Road, Gulberg"
+      },
+      "receiver": {
+        "name": "Sara Ahmed",
+        "phone": "+923217778899",
+        "city": "Karachi",
+        "address": "45 Clifton Block 4"
+      },
+      "packageDetails": {
+        "category": "Electronics",
+        "weightKg": 2.5,
+        "deliveryType": "Express"
+      },
+      "paymentMethod": "COD",
+      "codAmount": 3500
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const data = pm.response.json();
+      if (data.shipment) {
+        pm.collectionVariables.set('shipmentId', data.shipment._id);
+        pm.collectionVariables.set('trackingId', data.shipment.trackingId);
+      }
+    language: text/javascript
+order: 2000

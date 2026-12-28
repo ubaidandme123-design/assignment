@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/admin/shipments?page=1&limit=10"
+method: GET
+headers:
+  Authorization: Bearer {{adminToken}}
+queryParams:
+  - key: status
+    value: ""
+    disabled: true
+  - key: search
+    value: ""
+    disabled: true
+  - key: paymentMethod
+    value: ""
+    disabled: true
+  - key: codStatus
+    value: ""
+    disabled: true
+  - key: page
+    value: "1"
+  - key: limit
+    value: "10"
+order: 2000

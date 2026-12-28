@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/shipments/my-shipments?status="
+method: GET
+headers:
+  Authorization: Bearer {{customerToken}}
+queryParams:
+  - key: status
+    value: ""
+    disabled: true
+order: 3000

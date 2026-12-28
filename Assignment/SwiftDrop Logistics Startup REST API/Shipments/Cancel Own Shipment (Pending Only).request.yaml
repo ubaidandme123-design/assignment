@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/shipments/{{shipmentId}}/cancel"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{customerToken}}
+body:
+  type: text
+  content: |-
+    {
+      "reason": "Customer requested cancellation"
+    }
+order: 5000

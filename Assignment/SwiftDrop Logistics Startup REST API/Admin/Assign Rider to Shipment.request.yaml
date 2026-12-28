@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/admin/shipments/{{shipmentId}}/assign-rider"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+body:
+  type: text
+  content: |-
+    {
+      "riderId": "{{riderId}}",
+      "note": "Assigned for last-mile delivery"
+    }
+order: 4000
